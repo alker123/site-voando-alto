@@ -35,6 +35,7 @@
       background-color: #09090b;
       color: #f4f4f5;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .reveal-item {
@@ -77,6 +78,86 @@
         linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Botão circular dividido ao meio (branco e preto) com borda vermelha */
+    .theme-split-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 2px solid #dc2626;
+      background: linear-gradient(90deg, #ffffff 50%, #000000 50%);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .theme-split-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.55);
+    }
+
+    /* Modo Claro (página branca e letras pretas) */
+    body.light-theme {
+      background-color: #ffffff !important;
+      color: #09090b !important;
+    }
+
+    body.light-theme header,
+    body.light-theme footer,
+    body.light-theme aside,
+    body.light-theme .bg-obsidian,
+    body.light-theme .bg-obsidian\/90,
+    body.light-theme .bg-surface,
+    body.light-theme .bg-surface\/90,
+    body.light-theme .bg-surfaceAlt,
+    body.light-theme .bg-zinc-900,
+    body.light-theme .bg-zinc-800 {
+      background-color: #ffffff !important;
+      color: #09090b !important;
+    }
+
+    body.light-theme .bg-surfaceAlt {
+      background-color: #f4f4f5 !important;
+    }
+
+    body.light-theme .text-white,
+    body.light-theme .text-zinc-100,
+    body.light-theme .text-zinc-200,
+    body.light-theme .text-zinc-300,
+    body.light-theme .text-zinc-400,
+    body.light-theme .text-zinc-500,
+    body.light-theme .text-silver {
+      color: #09090b !important;
+    }
+
+    body.light-theme .bg-wine,
+    body.light-theme .bg-wine * {
+      color: #ffffff !important;
+    }
+
+    body.light-theme .border-zinc-800,
+    body.light-theme .border-zinc-800\/80,
+    body.light-theme .border-zinc-800\/90,
+    body.light-theme .border-zinc-700,
+    body.light-theme .border-zinc-600 {
+      border-color: #d4d4d8 !important;
+    }
+
+    body.light-theme .hero-grid {
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(122, 12, 18, 0.08), transparent 60%),
+        linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    }
+
+    body.light-theme #search-input {
+      background-color: #ffffff !important;
+      color: #09090b !important;
+    }
+
+    body.light-theme #search-input::placeholder {
+      color: #52525b !important;
     }
   </style>
 </head>
@@ -127,14 +208,23 @@
         <a href="#equipe" class="hover:text-white transition-colors">Equipe</a>
       </nav>
 
-      <div class="w-44 sm:w-64">
-        <label for="search-input" class="sr-only">Buscar atleta ou campeão</label>
-        <input
-          id="search-input"
-          type="text"
-          placeholder="Buscar atleta ou ranking..."
-          class="w-full rounded-lg bg-surface border border-zinc-800 focus:border-wineBright focus:outline-none px-3 py-1.5 text-sm text-zinc-100 placeholder-zinc-500 transition-colors"
-        />
+      <div class="flex items-center gap-2.5">
+        <div class="w-40 sm:w-64">
+          <label for="search-input" class="sr-only">Buscar atleta ou campeão</label>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar atleta ou ranking..."
+            class="w-full rounded-lg bg-surface border border-zinc-800 focus:border-wineBright focus:outline-none px-3 py-1.5 text-sm text-zinc-100 placeholder-zinc-500 transition-colors"
+          />
+        </div>
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          title="Alternar cor da página"
+          aria-label="Alternar entre fundo preto e branco"
+          class="theme-split-btn"
+        ></button>
       </div>
     </div>
   </header>
@@ -392,6 +482,13 @@
 
   <script>
     (function () {
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          document.body.classList.toggle('light-theme');
+        });
+      }
+
       const ATHLETES = [
         { name: 'MOLA', category: 'MASCULINO', support: null },
         { name: 'JOSE CAINELLY', category: 'MASCULINO', support: null },
