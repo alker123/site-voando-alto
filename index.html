@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOANDO ALTO — Competição & Sistema Oficial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            surface: '#111115',
+            surfaceAlt: '#18181f',
+            wine: '#7a0c12',
+            wineBright: '#a1121a',
+            silver: '#cbd5e1',
+            silverMuted: '#94a3b8'
+          },
+          fontFamily: {
+            display: ['Oswald', 'Impact', 'Arial Narrow', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .pop-point {
+      opacity: 0;
+      transform: translateY(14px) scale(0.82);
+      transition: opacity 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pop-point.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .interactive-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(161, 18, 26, 0.75);
+      box-shadow: 0 14px 32px -10px rgba(122, 12, 18, 0.38);
+    }
+
+    .hero-grid {
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(122, 12, 18, 0.22), transparent 60%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased selection:bg-wine selection:text-white">
+
+  <!-- Barra de progresso da rolagem -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-zinc-900/80">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-wine via-wineBright to-silver transition-[width] duration-75"></div>
+  </div>
+
+  <!-- Pontos laterais que acompanham a rolagem -->
+  <aside aria-label="Navegação por secção" class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-3 bg-surface/90 backdrop-blur-md border border-zinc-800/90 px-2.5 py-3.5 rounded-full shadow-2xl">
+    <a href="#inicio" data-section="inicio" title="Início" class="rail-dot group relative flex items-center justify-center w-4 h-4 rounded-full bg-zinc-700 hover:bg-wineBright transition-all">
+      <span class="pointer-events-none absolute right-7 whitespace-nowrap rounded bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-200 opacity-0 group-hover:opacity-100 transition-opacity">Início</span>
+    </a>
+    <a href="#patrocinios-sistema" data-section="patrocinios-sistema" title="Patrocínios & Sistema" class="rail-dot group relative flex items-center justify-center w-4 h-4 rounded-full bg-zinc-700 hover:bg-wineBright transition-all">
+      <span class="pointer-events-none absolute right-7 whitespace-nowrap rounded bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-200 opacity-0 group-hover:opacity-100 transition-opacity">Patrocínios & Sistema</span>
+    </a>
+    <a href="#atletas" data-section="atletas" title="Atletas" class="rail-dot group relative flex items-center justify-center w-4 h-4 rounded-full bg-zinc-700 hover:bg-wineBright transition-all">
+      <span class="pointer-events-none absolute right-7 whitespace-nowrap rounded bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-200 opacity-0 group-hover:opacity-100 transition-opacity">Atletas</span>
+    </a>
+    <a href="#rancke" data-section="rancke" title="Rancke" class="rail-dot group relative flex items-center justify-center w-4 h-4 rounded-full bg-zinc-700 hover:bg-wineBright transition-all">
+      <span class="pointer-events-none absolute right-7 whitespace-nowrap rounded bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-200 opacity-0 group-hover:opacity-100 transition-opacity">Rancke</span>
+    </a>
+    <a href="#equipe" data-section="equipe" title="Equipa" class="rail-dot group relative flex items-center justify-center w-4 h-4 rounded-full bg-zinc-700 hover:bg-wineBright transition-all">
+      <span class="pointer-events-none absolute right-7 whitespace-nowrap rounded bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-200 opacity-0 group-hover:opacity-100 transition-opacity">Equipa</span>
+    </a>
+  </aside>
+
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 shrink-0 group">
+        <img
+          src="./logo voando alto.png"
+          alt="Logo Voando Alto"
+          class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
+        />
+        <span id="header-logo-fallback" class="hidden font-display text-lg tracking-wider text-white">VA</span>
+        <span class="font-display text-xl sm:text-2xl tracking-wider uppercase text-white">VOANDO ALTO</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
+        <a href="#patrocinios-sistema" class="hover:text-white transition-colors">Patrocínios & Sistema</a>
+        <a href="#atletas" class="hover:text-white transition-colors">Atletas</a>
+        <a href="#rancke" class="hover:text-white transition-colors">Rancke</a>
+        <a href="#equipe" class="hover:text-white transition-colors">Equipa</a>
+      </nav>
+
+      <div class="w-44 sm:w-64">
+        <label for="search-input" class="sr-only">Buscar atleta ou campeão</label>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Buscar atleta ou rancke..."
+          class="w-full rounded-lg bg-surface border border-zinc-800 focus:border-wineBright focus:outline-none px-3 py-1.5 text-sm text-zinc-100 placeholder-zinc-500 transition-colors"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- Secção Principal / Hero -->
+  <section id="inicio" class="hero-grid relative border-b border-zinc-800/80 py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
+      <div id="hero-parallax" class="transition-transform duration-150 will-change-transform flex flex-col items-center">
+        <img
+          src="./logo voando alto.png"
+          alt="Logo Oficial Voando Alto"
+          class="w-64 sm:w-80 md:w-96 h-auto object-contain mb-6 drop-shadow-[0_12px_30px_rgba(122,12,18,0.35)]"
+          onerror="this.style.display='none'; document.getElementById('hero-logo-fallback').classList.remove('hidden');"
+        />
+        <svg id="hero-logo-fallback" class="hidden w-72 h-28 mb-6" viewBox="0 0 520 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M40 24C40 48 56 60 84 60H210L256 126L278 112L224 34H84C70 34 64 28 64 24H40Z" fill="#cbd5e1"/>
+          <path d="M84 74H188L204 96H84C72 96 66 88 66 74H84Z" fill="#cbd5e1"/>
+          <path d="M104 110H214L228 130H104C94 130 88 122 88 110H104Z" fill="#cbd5e1"/>
+          <path d="M294 26H348L266 154H232L210 122L232 108L248 130L314 26H294Z" fill="#7a0c12"/>
+          <path d="M356 26L422 154H390L376 124H324L336 102H366L338 46L356 26Z" fill="#cbd5e1"/>
+        </svg>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl tracking-wide uppercase text-white">
+        VOANDO ALTO
+      </h1>
+      <p class="mt-3 max-w-2xl text-zinc-300 text-base sm:text-lg">
+        Competição, histórico de campeões, incentivo a atletas e sistema oficial de pontuação.
+      </p>
+
+      <!-- Pontos que surgem dinamicamente ao rolar -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <span class="pop-point inline-flex items-center gap-2 rounded-full bg-surface border border-wine/60 px-4 py-1.5 text-xs sm:text-sm font-medium text-zinc-100 shadow-lg">
+          <span class="h-2.5 w-2.5 rounded-full bg-wineBright animate-pulse"></span>
+          Patrocínio: Lagartixa
+        </span>
+        <span class="pop-point inline-flex items-center gap-2 rounded-full bg-surface border border-zinc-700 px-4 py-1.5 text-xs sm:text-sm font-medium text-zinc-200 shadow-lg">
+          <span class="h-2.5 w-2.5 rounded-full bg-silver"></span>
+          Ajuda de Custo: Lity
+        </span>
+        <span class="pop-point inline-flex items-center gap-2 rounded-full bg-surface border border-wine/60 px-4 py-1.5 text-xs sm:text-sm font-medium text-zinc-100 shadow-lg">
+          <span class="h-2.5 w-2.5 rounded-full bg-wineBright"></span>
+          Sistema Oficial: Copa Ouro 2026 • Sorriso 2025 & 2026 • Voando Alto Online
+        </span>
+      </div>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="#atletas" class="rounded-lg bg-wine hover:bg-wineBright text-white font-semibold px-5 py-2.5 text-sm transition-colors">
+          Ver Lista de Atletas
+        </a>
+        <a href="#rancke" class="rounded-lg bg-surface hover:bg-surfaceAlt border border-zinc-700 text-zinc-100 font-semibold px-5 py-2.5 text-sm transition-colors">
+          Ver Rancke & Campeões
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patrocínios & Sistema Oficial -->
+  <section id="patrocinios-sistema" class="py-16 sm:py-20 border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-wineBright">Incentivo & Tecnologia</span>
+          <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mt-1">
+            Patrocínios & Sistema Oficial
+          </h2>
+        </div>
+        <span class="pop-point inline-flex items-center gap-2 self-start sm:self-auto rounded-full bg-wine/20 border border-wine/60 px-3.5 py-1 text-xs font-semibold text-zinc-100">
+          <span class="h-2 w-2 rounded-full bg-wineBright"></span>
+          Operação Ativa
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Card Atletas Apoiados / Patrocinados -->
+        <div class="reveal-item interactive-card rounded-2xl bg-surface border border-zinc-800 p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h3 class="font-display text-2xl uppercase text-white">Apoio a Atletas</h3>
+            <span class="text-xs uppercase tracking-wider px-2.5 py-1 rounded bg-zinc-900 text-silver border border-zinc-700">
+              Distinção Oficial
+            </span>
+          </div>
+          <p class="text-sm text-zinc-400 mb-5">
+            Apenas a atleta <strong class="text-white">Lagartixa</strong> possui patrocínio oficial. A atleta <strong class="text-white">Lity</strong> recebeu ajuda de custo (sem patrocínio).
+          </p>
+
+          <div class="space-y-4">
+            <div class="rounded-xl bg-surfaceAlt border border-wine/50 p-4 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs uppercase tracking-wider text-wineBright font-bold">Patrocinada</div>
+                <div class="font-display text-xl text-white mt-0.5">LAGARTIXA</div>
+                <p class="text-xs text-zinc-400 mt-1">Atleta com patrocínio oficial e destaque no rancke.</p>
+              </div>
+              <span class="shrink-0 rounded-full bg-wine text-white text-xs font-bold px-3 py-1">
+                PATROCÍNIO
+              </span>
+            </div>
+
+            <div class="rounded-xl bg-surfaceAlt border border-zinc-700 p-4 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs uppercase tracking-wider text-silver font-bold">Apoio Pontual</div>
+                <div class="font-display text-xl text-white mt-0.5">LITY</div>
+                <p class="text-xs text-zinc-400 mt-1">Recebeu apenas ajuda de custo — sem patrocínio.</p>
+              </div>
+              <span class="shrink-0 rounded-full bg-zinc-800 text-silver border border-zinc-600 text-xs font-semibold px-3 py-1">
+                AJUDA DE CUSTO
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Sistema de Pontuação -->
+        <div class="reveal-item interactive-card rounded-2xl bg-surface border border-zinc-800 p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h3 class="font-display text-2xl uppercase text-white">Sistema de Pontuação</h3>
+            <span class="text-xs uppercase tracking-wider px-2.5 py-1 rounded bg-wine/20 text-white border border-wine/60">
+              Oficial
+            </span>
+          </div>
+          <p class="text-sm text-zinc-400 mb-5">
+            O sistema de pontuação atua oficialmente nas competições presenciais e é utilizado no formato online.
+          </p>
+
+          <ul class="space-y-3 text-sm">
+            <li class="pop-point rounded-xl bg-surfaceAlt border border-zinc-800 px-4 py-3 flex items-center justify-between">
+              <span class="font-semibold text-white">Voando Alto Online</span>
+              <span class="text-xs px-2.5 py-0.5 rounded bg-wine/25 text-zinc-200 border border-wine/50">Utilizado na Competição</span>
+            </li>
+            <li class="pop-point rounded-xl bg-surfaceAlt border border-zinc-800 px-4 py-3 flex items-center justify-between">
+              <span class="font-semibold text-white">Copa Ouro 2026</span>
+              <span class="text-xs px-2.5 py-0.5 rounded bg-zinc-900 text-silver border border-zinc-700">Atuação Oficial</span>
+            </li>
+            <li class="pop-point rounded-xl bg-surfaceAlt border border-zinc-800 px-4 py-3 flex items-center justify-between">
+              <span class="font-semibold text-white">Campeonato Sorriso 2025</span>
+              <span class="text-xs px-2.5 py-0.5 rounded bg-zinc-900 text-silver border border-zinc-700">Atuação Oficial</span>
+            </li>
+            <li class="pop-point rounded-xl bg-surfaceAlt border border-zinc-800 px-4 py-3 flex items-center justify-between">
+              <span class="font-semibold text-white">Campeonato Sorriso 2026</span>
+              <span class="text-xs px-2.5 py-0.5 rounded bg-zinc-900 text-silver border border-zinc-700">Atuação Oficial</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lista de Atletas -->
+  <section id="atletas" class="py-16 sm:py-20 border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-wineBright">Competidores</span>
+          <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mt-1">
+            Atletas Voando Alto
+          </h2>
+        </div>
+
+        <div id="athlete-filters" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="TODOS" class="filter-btn active rounded-lg px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider bg-wine text-white border border-wineBright transition-colors">
+            Todos
+          </button>
+          <button type="button" data-filter="MASCULINO" class="filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider bg-surface text-zinc-300 border border-zinc-800 hover:border-zinc-600 transition-colors">
+            Masculino
+          </button>
+          <button type="button" data-filter="FEMININO" class="filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider bg-surface text-zinc-300 border border-zinc-800 hover:border-zinc-600 transition-colors">
+            Feminino
+          </button>
+          <button type="button" data-filter="INFANTIL FEMININO" class="filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider bg-surface text-zinc-300 border border-zinc-800 hover:border-zinc-600 transition-colors">
+            Infantil Feminino
+          </button>
+          <button type="button" data-filter="APOIO_DESTAQUE" class="filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider bg-surface text-zinc-300 border border-zinc-800 hover:border-zinc-600 transition-colors">
+            Patrocínio & Ajuda de Custo
+          </button>
+        </div>
+      </div>
+
+      <div id="athletes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Rancke & Campeões -->
+  <section id="rancke" class="py-16 sm:py-20 border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-wineBright">Histórico de Títulos</span>
+          <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mt-1">
+            Rancke & Campeões
+          </h2>
+        </div>
+
+        <div id="rank-filters" class="flex flex-wrap gap-2">
+          <button type="button" data-year="TODOS" class="rank-btn active rounded-lg px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider bg-wine text-white border border-wineBright transition-colors">
+            Todos os Anos
+          </button>
+          <button type="button" data-year="2023" class="rank-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider bg-surface text-zinc-300 border border-zinc-800 hover:border-zinc-600 transition-colors">
+            2023
+          </button>
+          <button type="button" data-year="2024" class="rank-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider bg-surface text-zinc-300 border border-zinc-800 hover:border-zinc-600 transition-colors">
+            2024
+          </button>
+          <button type="button" data-year="2025" class="rank-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider bg-surface text-zinc-300 border border-zinc-800 hover:border-zinc-600 transition-colors">
+            2025
+          </button>
+        </div>
+      </div>
+
+      <div id="rank-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Equipa: Apresentadores & Apoio -->
+  <section id="equipe" class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-wineBright">Organização</span>
+        <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mt-1">
+          Apresentadores & Apoio
+        </h2>
+      </div>
+
+      <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-zinc-800/80 bg-surface py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img
+          src="./logo voando alto.png"
+          alt="Logo Voando Alto"
+          class="h-8 w-auto object-contain"
+          onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');"
+        />
+        <span id="footer-logo-fallback" class="hidden font-display text-sm text-white">VA</span>
+        <span class="font-display text-lg tracking-wider uppercase text-zinc-200">VOANDO ALTO</span>
+      </div>
+      <p class="text-xs text-zinc-500 text-center sm:text-right">
+        Sistema Oficial de Pontuação • Voando Alto Online
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal de Ficha do Atleta -->
+  <div id="athlete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="w-full max-w-md rounded-2xl bg-surface border border-zinc-700 p-6 shadow-2xl relative">
+      <button id="close-modal-btn" type="button" aria-label="Fechar" class="absolute top-4 right-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white px-2.5 py-1 text-sm border border-zinc-700">
+        ✕
+      </button>
+      <div id="modal-badge" class="inline-block rounded-full text-xs font-bold uppercase px-3 py-1 mb-3"></div>
+      <h3 id="modal-name" class="font-display text-3xl uppercase text-white"></h3>
+      <p id="modal-category" class="text-sm text-zinc-400 mt-1"></p>
+      <div id="modal-support" class="mt-4 rounded-xl bg-surfaceAlt border border-zinc-800 p-3.5 text-sm text-zinc-200"></div>
+      <div id="modal-achievements" class="mt-3 rounded-xl bg-surfaceAlt border border-zinc-800 p-3.5 text-sm text-zinc-300"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ATHLETES = [
+        { name: 'MOLA', category: 'MASCULINO', support: null },
+        { name: 'JOSE CAINELLY', category: 'MASCULINO', support: null },
+        { name: 'ERICK SANSAO', category: 'MASCULINO', support: null },
+        { name: 'PATRIKE', category: 'MASCULINO', support: null },
+        { name: 'KAYQUE', category: 'MASCULINO', support: null },
+        { name: 'PAULO', category: 'MASCULINO', support: null },
+        { name: 'IGOR GIRAFA', category: 'MASCULINO', support: null },
+        { name: 'CHICO', category: 'MASCULINO', support: null },
+        { name: 'DIDI', category: 'MASCULINO', support: null },
+        { name: 'LEANDRO', category: 'MASCULINO', support: null },
+        { name: 'MONTANHA', category: 'MASCULINO', support: null },
+        { name: 'TCHUU', category: 'MASCULINO', support: null },
+        { name: 'SCOOBY', category: 'MASCULINO', support: null },
+        { name: 'AÇAI', category: 'MASCULINO', support: null },
+        { name: 'AVATAR', category: 'MASCULINO', support: null },
+        { name: 'DIAMANTE', category: 'MASCULINO', support: null },
+        { name: 'BESOURO', category: 'MASCULINO', support: null },
+        { name: 'MORCEGO', category: 'MASCULINO', support: null },
+        { name: 'FELINA', category: 'FEMININO', support: null },
+        { name: 'SIMBAUE', category: 'FEMININO', support: null },
+        { name: 'TRANCINHA', category: 'FEMININO', support: null },
+        { name: 'PRENDA', category: 'FEMININO', support: null },
+        { name: 'CAIXINHO DOURADO', category: 'INFANTIL FEMININO', support: null },
+        { name: 'LAGARTIXA', category: 'INFANTIL FEMININO', support: 'PATROCINIO' },
+        { name: 'LITY', category: 'FEMININO', support: 'AJUDA_DE_CUSTO' }
+      ];
+
+      const RANKE = [
+        { athlete: 'SANSAO', summary: 'VICE CAMPEAO 2023, 2024, 2025', years: ['2023', '2024', '2025'] },
+        { athlete: 'MOLA', summary: 'TERCEIRO LUGAR 2023, CAMPEAO 2025', years: ['2023', '2025'] },
+        { athlete: 'DIDI', summary: 'CAMPEAO 2023', years: ['2023'] },
+        { athlete: 'TCHUU', summary: 'CAMPEAO 2024', years: ['2024'] },
+        { athlete: 'SCOOBY', summary: 'TERCEIRO LUGAR 2024', years: ['2024'] },
+        { athlete: 'PRENDA', summary: 'CAMPEA 2024', years: ['2024'] },
+        { athlete: 'TRANCINHA', summary: 'VICE CAMPEAO 2024', years: ['2024'] },
+        { athlete: 'FELINA', summary: 'QUARTO LUGAR MISTO 2023', years: ['2023'] },
+        { athlete: 'LAGARTIXA', summary: 'CAMPEA 2025', years: ['2025'] },
+        { athlete: 'CAIXINHO DOURADO', summary: 'VICE CAMPEA 2025', years: ['2025'] },
+        { athlete: 'AÇAI', summary: 'DESTAQUE NO RANCKE OFICIAL', years: [] }
+      ];
+
+      const TEAM = [
+        { name: 'MARRENTINHA', role: 'APRESENTADOR' },
+        { name: 'ROSINHA', role: 'APRESENTADOR' },
+        { name: 'DANDARA', role: 'APRESENTADOR' },
+        { name: 'SAMUKA', role: 'APOIO' }
+      ];
+
+      let activeCategory = 'TODOS';
+      let activeYear = 'TODOS';
+      let searchQuery = '';
+
+      const athletesGrid = document.getElementById('athletes-grid');
+      const rankGrid = document.getElementById('rank-grid');
+      const teamGrid = document.getElementById('team-grid');
+      const searchInput = document.getElementById('search-input');
+      const modal = document.getElementById('athlete-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+
+      function normalize(str) {
+        return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      }
+
+      function getSupportBadge(support) {
+        if (support === 'PATROCINIO') {
+          return '<span class="rounded-full bg-wine text-white text-[10px] font-bold uppercase px-2.5 py-0.5">Patrocinada</span>';
+        }
+        if (support === 'AJUDA_DE_CUSTO') {
+          return '<span class="rounded-full bg-zinc-800 text-silver border border-zinc-600 text-[10px] font-semibold uppercase px-2.5 py-0.5">Ajuda de Custo</span>';
+        }
+        return '';
+      }
+
+      function renderAthletes() {
+        const q = normalize(searchQuery);
+        const filtered = ATHLETES.filter((a) => {
+          const matchesCat =
+            activeCategory === 'TODOS' ||
+            (activeCategory === 'APOIO_DESTAQUE' ? a.support !== null : a.category === activeCategory);
+          const matchesSearch = !q || normalize(a.name).includes(q) || normalize(a.category).includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        if (!filtered.length) {
+          athletesGrid.innerHTML = '<div class="col-span-full rounded-xl bg-surface border border-zinc-800 p-6 text-center text-zinc-400 text-sm">Nenhum atleta encontrado para o filtro atual.</div>';
+          return;
+        }
+
+        athletesGrid.innerHTML = filtered.map((athlete, idx) => `
+          <button
+            type="button"
+            data-athlete-name="${athlete.name}"
+            class="athlete-card reveal-item is-visible interactive-card text-left rounded-xl bg-surface border border-zinc-800 p-4 flex flex-col justify-between gap-3"
+            style="transition-delay: ${Math.min(idx * 25, 250)}ms"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">${athlete.category}</span>
+              ${getSupportBadge(athlete.support)}
+            </div>
+            <div class="font-display text-xl tracking-wide text-white">${athlete.name}</div>
+          </button>
+        `).join('');
+
+        athletesGrid.querySelectorAll('.athlete-card').forEach((btn) => {
+          btn.addEventListener('click', () => openAthleteModal(btn.dataset.athleteName));
+        });
+      }
+
+      function renderRank() {
+        const q = normalize(searchQuery);
+        const filtered = RANKE.filter((item) => {
+          const matchesYear = activeYear === 'TODOS' || item.years.includes(activeYear);
+          const matchesSearch = !q || normalize(item.athlete).includes(q) || normalize(item.summary).includes(q);
+          return matchesYear && matchesSearch;
+        });
+
+        if (!filtered.length) {
+          rankGrid.innerHTML = '<div class="col-span-full rounded-xl bg-surface border border-zinc-800 p-6 text-center text-zinc-400 text-sm">Nenhum registro no rancke para este filtro.</div>';
+          return;
+        }
+
+        rankGrid.innerHTML = filtered.map((item, idx) => `
+          <div class="reveal-item is-visible interactive-card rounded-xl bg-surface border border-zinc-800 p-5" style="transition-delay: ${Math.min(idx * 30, 240)}ms">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-display text-xl text-white">${item.athlete}</span>
+              <span class="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-wine/20 text-zinc-200 border border-wine/50">Rancke</span>
+            </div>
+            <p class="text-sm font-medium text-silver">${item.summary}</p>
+          </div>
+        `).join('');
+      }
+
+      function renderTeam() {
+        const q = normalize(searchQuery);
+        const filtered = TEAM.filter((m) => !q || normalize(m.name).includes(q) || normalize(m.role).includes(q));
+
+        teamGrid.innerHTML = filtered.map((member) => `
+          <div class="reveal-item is-visible interactive-card rounded-xl bg-surface border border-zinc-800 p-5">
+            <span class="text-xs font-bold uppercase tracking-wider ${member.role === 'APRESENTADOR' ? 'text-wineBright' : 'text-silver'}">${member.role}</span>
+            <div class="font-display text-2xl text-white mt-1">${member.name}</div>
+          </div>
+        `).join('');
+      }
+
+      function openAthleteModal(name) {
+        const athlete = ATHLETES.find((a) => a.name === name);
+        if (!athlete) return;
+
+        const rankEntries = RANKE.filter((r) => r.athlete === athlete.name);
+        const badgeEl = document.getElementById('modal-badge');
+        const supportEl = document.getElementById('modal-support');
+        const achievementsEl = document.getElementById('modal-achievements');
+
+        document.getElementById('modal-name').textContent = athlete.name;
+        document.getElementById('modal-category').textContent = `Categoria: ${athlete.category}`;
+
+        if (athlete.support === 'PATROCINIO') {
+          badgeEl.className = 'inline-block rounded-full bg-wine text-white text-xs font-bold uppercase px-3 py-1 mb-3';
+          badgeEl.textContent = 'Patrocinada';
+          supportEl.textContent = 'Situação: Possui patrocínio oficial.';
+        } else if (athlete.support === 'AJUDA_DE_CUSTO') {
+          badgeEl.className = 'inline-block rounded-full bg-zinc-800 text-silver border border-zinc-600 text-xs font-bold uppercase px-3 py-1 mb-3';
+          badgeEl.textContent = 'Ajuda de Custo';
+          supportEl.textContent = 'Situação: Recebeu apenas ajuda de custo (não possui patrocínio).';
+        } else {
+          badgeEl.className = 'inline-block rounded-full bg-zinc-900 text-zinc-300 border border-zinc-700 text-xs font-semibold uppercase px-3 py-1 mb-3';
+          badgeEl.textContent = 'Atleta Inscrito';
+          supportEl.textContent = 'Situação: Atleta da lista oficial Voando Alto.';
+        }
+
+        achievementsEl.textContent = rankEntries.length
+          ? `Histórico no Rancke: ${rankEntries.map((r) => r.summary).join(' • ')}`
+          : 'Histórico no Rancke: Sem registro de pódio/rancke listado.';
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('active', 'bg-wine', 'text-white', 'border-wineBright');
+            b.classList.add('bg-surface', 'text-zinc-300', 'border-zinc-800');
+          });
+          btn.classList.add('active', 'bg-wine', 'text-white', 'border-wineBright');
+          btn.classList.remove('bg-surface', 'text-zinc-300', 'border-zinc-800');
+          activeCategory = btn.dataset.filter;
+          renderAthletes();
+        });
+      });
+
+      document.querySelectorAll('.rank-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.rank-btn').forEach((b) => {
+            b.classList.remove('active', 'bg-wine', 'text-white', 'border-wineBright');
+            b.classList.add('bg-surface', 'text-zinc-300', 'border-zinc-800');
+          });
+          btn.classList.add('active', 'bg-wine', 'text-white', 'border-wineBright');
+          btn.classList.remove('bg-surface', 'text-zinc-300', 'border-zinc-800');
+          activeYear = btn.dataset.year;
+          renderRank();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderAthletes();
+        renderRank();
+        renderTeam();
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll('.reveal-item, .pop-point').forEach((el) => observer.observe(el));
+
+      const progressBar = document.getElementById('scroll-progress');
+      const heroParallax = document.getElementById('hero-parallax');
+      const sections = document.querySelectorAll('section[id]');
+      const railDots = document.querySelectorAll('.rail-dot');
+
+      function onScroll() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = `${pct}%`;
+
+        if (heroParallax) {
+          heroParallax.style.transform = `translateY(${Math.min(scrollTop * 0.14, 48)}px)`;
+        }
+
+        let currentId = 'inicio';
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 180;
+          if (scrollTop >= top) {
+            currentId = sec.id;
+          }
+        });
+
+        railDots.forEach((dot) => {
+          const isActive = dot.dataset.section === currentId;
+          dot.classList.toggle('bg-wineBright', isActive);
+          dot.classList.toggle('scale-125', isActive);
+          dot.classList.toggle('bg-zinc-700', !isActive);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      renderAthletes();
+      renderRank();
+      renderTeam();
+    })();
+  </script>
+</body>
+</html>
