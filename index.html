@@ -98,8 +98,8 @@
     <a href="#atletas" data-section="atletas" title="Atletas" class="rail-dot group relative flex items-center justify-center w-4 h-4 rounded-full bg-zinc-700 hover:bg-wineBright transition-all">
       <span class="pointer-events-none absolute right-7 whitespace-nowrap rounded bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-200 opacity-0 group-hover:opacity-100 transition-opacity">Atletas</span>
     </a>
-    <a href="#rancke" data-section="rancke" title="Rancke" class="rail-dot group relative flex items-center justify-center w-4 h-4 rounded-full bg-zinc-700 hover:bg-wineBright transition-all">
-      <span class="pointer-events-none absolute right-7 whitespace-nowrap rounded bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-200 opacity-0 group-hover:opacity-100 transition-opacity">Rancke</span>
+    <a href="#ranking" data-section="ranking" title="Ranking" class="rail-dot group relative flex items-center justify-center w-4 h-4 rounded-full bg-zinc-700 hover:bg-wineBright transition-all">
+      <span class="pointer-events-none absolute right-7 whitespace-nowrap rounded bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-200 opacity-0 group-hover:opacity-100 transition-opacity">Ranking</span>
     </a>
     <a href="#equipe" data-section="equipe" title="Equipa" class="rail-dot group relative flex items-center justify-center w-4 h-4 rounded-full bg-zinc-700 hover:bg-wineBright transition-all">
       <span class="pointer-events-none absolute right-7 whitespace-nowrap rounded bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-200 opacity-0 group-hover:opacity-100 transition-opacity">Equipa</span>
@@ -123,7 +123,7 @@
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
         <a href="#patrocinios-sistema" class="hover:text-white transition-colors">Patrocínios & Sistema</a>
         <a href="#atletas" class="hover:text-white transition-colors">Atletas</a>
-        <a href="#rancke" class="hover:text-white transition-colors">Ranking</a>
+        <a href="#ranking" class="hover:text-white transition-colors">Ranking</a>
         <a href="#equipe" class="hover:text-white transition-colors">Equipa</a>
       </nav>
 
@@ -132,7 +132,7 @@
         <input
           id="search-input"
           type="text"
-          placeholder="Buscar atleta ou rancke..."
+          placeholder="Buscar atleta ou ranking..."
           class="w-full rounded-lg bg-surface border border-zinc-800 focus:border-wineBright focus:outline-none px-3 py-1.5 text-sm text-zinc-100 placeholder-zinc-500 transition-colors"
         />
       </div>
@@ -185,7 +185,7 @@
         <a href="#atletas" class="rounded-lg bg-wine hover:bg-wineBright text-white font-semibold px-5 py-2.5 text-sm transition-colors">
           Ver Lista de Atletas
         </a>
-        <a href="#rancke" class="rounded-lg bg-surface hover:bg-surfaceAlt border border-zinc-700 text-zinc-100 font-semibold px-5 py-2.5 text-sm transition-colors">
+        <a href="#ranking" class="rounded-lg bg-surface hover:bg-surfaceAlt border border-zinc-700 text-zinc-100 font-semibold px-5 py-2.5 text-sm transition-colors">
           Ver Ranking & Campeões
         </a>
       </div>
@@ -226,7 +226,7 @@
               <div>
                 <div class="text-xs uppercase tracking-wider text-wineBright font-bold">Patrocinada</div>
                 <div class="font-display text-xl text-white mt-0.5">LAGARTIXA</div>
-                <p class="text-xs text-zinc-400 mt-1">Atleta com patrocínio oficial e destaque no rancke.</p>
+                <p class="text-xs text-zinc-400 mt-1">Atleta com patrocínio oficial e destaque no ranking.</p>
               </div>
               <span class="shrink-0 rounded-full bg-wine text-white text-xs font-bold px-3 py-1">
                 PATROCÍNIO
@@ -315,14 +315,14 @@
     </div>
   </section>
 
-  <!-- Rancke & Campeões -->
-  <section id="rancke" class="py-16 sm:py-20 border-b border-zinc-800/80">
+  <!-- Ranking & Campeões -->
+  <section id="ranking" class="py-16 sm:py-20 border-b border-zinc-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="reveal-item flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-wineBright">Histórico de Títulos</span>
           <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-white mt-1">
-            Rancke & Campeões
+            Ranking & Campeões
           </h2>
         </div>
 
@@ -374,7 +374,7 @@
         <span class="font-display text-lg tracking-wider uppercase text-zinc-200">VOANDO ALTO</span>
       </div>
       <p class="text-xs text-zinc-500 text-center sm:text-right">
-        Sistema Oficial de Pontuação • Voando Alto Online
+        Sistema Oficial de Pontuação • Copa Ouro 2026 • Campeonato Sorriso 2025 & 2026 • Voando Alto Online
       </p>
     </div>
   </footer>
@@ -434,7 +434,7 @@
         { athlete: 'FELINA', summary: 'QUARTO LUGAR MISTO 2023', years: ['2023'] },
         { athlete: 'LAGARTIXA', summary: 'CAMPEA 2025', years: ['2025'] },
         { athlete: 'CAIXINHO DOURADO', summary: 'VICE CAMPEA 2025', years: ['2025'] },
-        { athlete: 'AÇAI', summary: 'DESTAQUE NO RANCKE OFICIAL', years: [] }
+        { athlete: 'AÇAI', summary: 'DESTAQUE NO RANKING OFICIAL', years: [] }
       ];
 
       const TEAM = [
@@ -506,14 +506,14 @@
 
       function renderRank() {
         const q = normalize(searchQuery);
-        const filtered = RANKE.filter((item) => {
+        const filtered = RANKING.filter((item) => {
           const matchesYear = activeYear === 'TODOS' || item.years.includes(activeYear);
           const matchesSearch = !q || normalize(item.athlete).includes(q) || normalize(item.summary).includes(q);
           return matchesYear && matchesSearch;
         });
 
         if (!filtered.length) {
-          rankGrid.innerHTML = '<div class="col-span-full rounded-xl bg-surface border border-zinc-800 p-6 text-center text-zinc-400 text-sm">Nenhum registro no rancke para este filtro.</div>';
+          rankGrid.innerHTML = '<div class="col-span-full rounded-xl bg-surface border border-zinc-800 p-6 text-center text-zinc-400 text-sm">Nenhum registro no ranking para este filtro.</div>';
           return;
         }
 
@@ -521,7 +521,7 @@
           <div class="reveal-item is-visible interactive-card rounded-xl bg-surface border border-zinc-800 p-5" style="transition-delay: ${Math.min(idx * 30, 240)}ms">
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="font-display text-xl text-white">${item.athlete}</span>
-              <span class="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-wine/20 text-zinc-200 border border-wine/50">Rancke</span>
+              <span class="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-wine/20 text-zinc-200 border border-wine/50">Ranking</span>
             </div>
             <p class="text-sm font-medium text-silver">${item.summary}</p>
           </div>
@@ -544,7 +544,7 @@
         const athlete = ATHLETES.find((a) => a.name === name);
         if (!athlete) return;
 
-        const rankEntries = RANKE.filter((r) => r.athlete === athlete.name);
+        const rankEntries = RANKING.filter((r) => r.athlete === athlete.name);
         const badgeEl = document.getElementById('modal-badge');
         const supportEl = document.getElementById('modal-support');
         const achievementsEl = document.getElementById('modal-achievements');
@@ -567,8 +567,8 @@
         }
 
         achievementsEl.textContent = rankEntries.length
-          ? `Histórico no Rancke: ${rankEntries.map((r) => r.summary).join(' • ')}`
-          : 'Histórico no Rancke: Sem registro de pódio/rancke listado.';
+          ? `Histórico no Ranking: ${rankEntries.map((r) => r.summary).join(' • ')}`
+          : 'Histórico no Ranking: Sem registro de pódio/ranking listado.';
 
         modal.classList.remove('hidden');
         modal.classList.add('flex');
